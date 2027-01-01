@@ -27,6 +27,7 @@ import io.ma7moud3ly.nemo.managers.AutoIndentHandlerFactory
 import io.ma7moud3ly.nemo.model.CodeState
 import io.ma7moud3ly.nemo.model.EditorSettings
 import io.ma7moud3ly.nemo.syntax.highlighting.SyntaxHighlighter
+import io.ma7moud3ly.nemo.syntax.highlighting.rememberHighlightedCode
 import io.ma7moud3ly.nemo.syntax.tokenizer.TokenizerFactory
 
 /**
@@ -70,9 +71,7 @@ fun NemoCodeField(
     val highlighter = remember(theme, tokenizer) {
         SyntaxHighlighter(tokenizer, errorDetector = null, theme = theme)
     }
-    val highlightedCode = remember(state.code, theme) {
-        highlighter.highlight(state.code)
-    }
+    val highlightedCode = rememberHighlightedCode(state.code, highlighter)
 
     // A single line never breaks, so it has no indentation to carry over.
     val autoIndentHandler = remember(language, settings, singleLine) {
