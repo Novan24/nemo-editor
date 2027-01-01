@@ -371,6 +371,7 @@ private fun EditorContent(
                     value = code,
                     onValueChange = onValueChange,
                     readOnly = readOnly,
+                    softWrap = false,
                     textStyle = codeTextStyle.copy(color = Color(theme.foreground)),
                     cursorBrush = SolidColor(Color(theme.syntax.keyword)),
                     visualTransformation = highlighting,
