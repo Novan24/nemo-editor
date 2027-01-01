@@ -62,6 +62,7 @@ import io.ma7moud3ly.nemo.model.CodeState
 import io.ma7moud3ly.nemo.model.EditorSettings
 import io.ma7moud3ly.nemo.model.EditorTheme
 import io.ma7moud3ly.nemo.syntax.analysis.ErrorDetectorFactory
+import io.ma7moud3ly.nemo.syntax.highlighting.rememberHighlightedCode
 import io.ma7moud3ly.nemo.syntax.highlighting.SyntaxHighlighter
 import io.ma7moud3ly.nemo.syntax.indent.IndentGuideCalculator
 import io.ma7moud3ly.nemo.syntax.indent.IndentGuides
@@ -97,9 +98,7 @@ fun NemoCodeEditor(
         SyntaxHighlighter(tokenizer, errorDetector, theme)
     }
 
-    val highlightedCode = remember(state.code, theme) {
-        highlighter.highlight(state.code)
-    }
+    val highlightedCode = rememberHighlightedCode(state.code, highlighter)
 
     // Indentation guides - recomputed only when the text or tab size changes,
     // the active guide is resolved later during the draw phase.
